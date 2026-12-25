@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHYEON Birthday Edition 🎀</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #54243d, #100b12 75%);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.card {
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 24px;
+    border: 1px solid #ff8ac5;
+    border-radius: 25px;
+    background: rgba(20, 10, 20, 0.9);
+    box-shadow: 0 0 35px #ff4fa477;
+    animation: glow 3s infinite alternate;
+    z-index: 2;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 15px #ff4fa455; }
+    to { box-shadow: 0 0 40px #ff4fa4aa; }
+}
+
+h1 {
+    color: #ff8ac5;
+    letter-spacing: 2px;
+}
+
+h2 {
+    color: #ffc1df;
+}
+
+.subtitle {
+    color: #d9b4ca;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+button {
+    background: linear-gradient(135deg, #ff5ca8, #b52b73);
+    color: white;
+    border: none;
+    padding: 14px 27px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #ff5ca8;
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.big-cake {
+    font-size: 85px;
+    margin: 20px;
+}
+
+.message {
+    line-height: 2;
+    color: #ffe0ef;
+}
+
+.sparkle {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 5;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.star {
+    position: fixed;
+    color: #ffb9dc;
+    animation: twinkle 2s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; }
+    to { opacity: 1; }
+}
+
+.hint {
+    border: 1px dashed #ff8ac5;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    background: #ff5ca811;
+    line-height: 2;
+}
+
+.footer {
+    color: #aa8098;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<!-- PAGE 1 -->
+
+<section id="page1">
+
+<p class="subtitle">BABYMONSTER SPECIAL EDITION</p>
+
+<h1>HAPPY BIRTHDAY</h1>
+
+<h2>🎀 A SPECIAL SURPRISE 🎀</h2>
+
+<p>今天是屬於你的特別日子！</p>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<p>點擊禮物盒，開啟你的生日驚喜</p>
+
+<button onclick="openGift()">OPEN MY GIFT ✨</button>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section id="page2" class="hidden">
+
+<p class="subtitle">MISSION COMPLETE</p>
+
+<h1>HAPPY BIRTHDAY!!</h1>
+
+<div class="big-cake">🎂</div>
+
+<h2>生日快樂！🩷</h2>
+
+<div class="message">
+
+希望你每天都開開心心！<br>
+
+希望你的願望都能實現！<br>
+
+希望未來的每一天都有驚喜！<br>
+
+也希望你能一直喜歡 BABYMONSTER！🎤
+
+</div>
+
+<h2>✨ YOU ARE SPECIAL ✨</h2>
+
+<p>From your brother ❤️</p>
+
+<button onclick="nextPage()">NEXT SURPRISE →</button>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section id="page3" class="hidden">
+
+<p class="subtitle">WAIT... ONE MORE THING</p>
+
+<h1>🎁 SECRET MISSION 🎁</h1>
+
+<h2>你的真正禮物還沒找到！</h2>
+
+<p class="message">
+
+你以為生日驚喜只有這樣嗎？<br>
+
+其實還有一份真正的禮物！
+
+</p>
+
+<div class="hint">
+
+🔍 <b>神秘提示</b><br>
+
+每天都有可能經過我，<br>
+
+有時候你會在我面前讀書，<br>
+
+有時候我會陪你寫作業。<br>
+
+<br>
+
+📍 GO TO YOUR ROOM!
+
+</div>
+
+<button onclick="reveal()">揭曉最終任務！</button>
+
+<div id="final" class="hidden">
+
+<h1>🎉 SURPRISE!! 🎉</h1>
+
+<div class="big-cake">🎁</div>
+
+<h2>真正的禮物在你的房間！</h2>
+
+<p class="message">
+
+快去你的書桌附近找找看！<br>
+
+你的生日禮物正在等著你！🩷
+
+</p>
+
+<h1>HAPPY BIRTHDAY!</h1>
+
+</div>
+
+</section>
+
+<div class="footer">
+BABYMONSTER × BIRTHDAY SPECIAL<br>
+MADE WITH LOVE ♡
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+function showPage(page) {
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.add("hidden");
+
+    document.getElementById(page).classList.remove("hidden");
+}
+
+function openGift() {
+    showPage("page2");
+    confetti();
+}
+
+function nextPage() {
+    showPage("page3");
+    confetti();
+}
+
+function reveal() {
+    document.getElementById("final").classList.remove("hidden");
+    confetti();
+}
+
+function confetti() {
+    const emojis = ["🎀","✨","🩷","🎉","💗","⭐"];
+
+    for(let i = 0; i < 65; i++) {
+        const el = document.createElement("div");
+
+        el.className = "sparkle";
+        el.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+
+        el.style.left = Math.random()*100 + "vw";
+        el.style.animationDuration = (2+Math.random()*3)+"s";
+        el.style.fontSize = (15+Math.random()*20)+"px";
+
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(), 5500);
+    }
+}
+
+// Background stars
+
+for(let i = 0; i < 30; i++) {
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.innerText = "✦";
+
+    star.style.left = Math.random()*100+"vw";
+    star.style.top = Math.random()*100+"vh";
+    star.style.fontSize = (8+Math.random()*15)+"px";
+    star.style.animationDelay = Math.random()*2+"s";
+
+    document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
