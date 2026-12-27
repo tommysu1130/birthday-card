@@ -3,364 +3,490 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AHYEON Birthday Edition 🎀</title>
+<title>HAPPY BIRTHDAY ♡</title>
 
 <style>
 * {
-   .stage {
-  background: #080008;
-  color: #ff69b4;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #050005;
+  color: white;
+  font-family: Arial, "Microsoft JhengHei", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== 首頁舞台 ===== */
+
+.stage {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
   text-align: center;
-  padding: 40px 15px;
+  padding: 65px 20px 50px;
+  background:
+    radial-gradient(ellipse at 50% 25%, #681044 0%, transparent 50%),
+    linear-gradient(180deg, #17000f, #050005 90%);
+}
+
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  top: -30px;
+  width: 35%;
+  height: 100%;
+  pointer-events: none;
+  filter: blur(35px);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 80, 190, 0.4),
+    transparent 80%
+  );
+}
+
+.stage::before {
+  left: 0;
+  transform: rotate(25deg);
+}
+
+.stage::after {
+  right: 0;
+  transform: rotate(-25deg);
 }
 
 .stage h1 {
-  font-size: 36px;
-  letter-spacing: 5px;
+  position: relative;
+  z-index: 1;
+  color: #ff72c6;
+  font-size: clamp(35px, 7vw, 65px);
+  letter-spacing: 8px;
+  text-shadow: 0 0 15px #ff1493, 0 0 35px #ff1493;
+  animation: glow 2s infinite alternate;
 }
 
+.subtitle {
+  position: relative;
+  z-index: 1;
+  letter-spacing: 5px;
+  color: #fff;
+  font-size: 14px;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #ff1493;
+  }
+  to {
+    text-shadow: 0 0 30px #ff1493, 0 0 55px #ff1493;
+  }
+}
+
+/* ===== 聚光燈 ===== */
+
+.light {
+  position: absolute;
+  top: -100px;
+  width: 180px;
+  height: 750px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 90, 200, 0.35),
+    transparent
+  );
+  filter: blur(30px);
+  transform-origin: top;
+  animation: moveLight 5s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+
+.light.left {
+  left: 10%;
+}
+
+.light.right {
+  right: 10%;
+  animation-delay: 1s;
+}
+
+@keyframes moveLight {
+  from {
+    transform: rotate(-25deg);
+  }
+  to {
+    transform: rotate(25deg);
+  }
+}
+
+/* ===== 影片區 ===== */
+
 .video-container {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  max-width: 800px;
-  margin: 30px auto;
+  max-width: 850px;
   aspect-ratio: 16 / 9;
+  margin: 40px auto;
+  border: 2px solid #ff55b5;
+  box-shadow: 0 0 25px #ff1493, 0 0 60px #8b145d;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
 }
 
 .video-container iframe {
   width: 100%;
   height: 100%;
-  border: 2px solid #ff69b4;
-  border-radius: 15px;
-}
+  border: 0;
 }
 
-body {
-    <div class="stage">
+.stage-footer {
+  position: relative;
+  z-index: 2;
+  color: #ff72c6;
+  letter-spacing: 6px;
+  font-size: 22px;
+}
+
+/* ===== 生日區 ===== */
+
+.birthday {
+  display: none;
+  min-height: 100vh;
+  padding: 70px 20px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, #5c123e, transparent 60%),
+    #080008;
+}
+
+.birthday h1 {
+  color: #ff72c6;
+  font-size: clamp(35px, 7vw, 60px);
+  text-shadow: 0 0 20px #ff1493;
+}
+
+.birthday-card {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 40px 25px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #ff72c6;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255, 20, 147, 0.25);
+}
+
+.birthday-card p {
+  font-size: 18px;
+  line-height: 2;
+}
+
+.date {
+  color: #ff72c6;
+  font-size: 20px;
+  letter-spacing: 4px;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 15px 35px;
+  margin-top: 25px;
+  color: white;
+  background: linear-gradient(90deg, #ff1493, #a00065);
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff1493;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+/* ===== 尋寶區 ===== */
+
+.treasure {
+  display: none;
+  min-height: 100vh;
+  padding: 100px 20px;
+  text-align: center;
+  background:
+    radial-gradient(circle, #48102f, transparent 65%),
+    #050005;
+}
+
+.treasure h1 {
+  color: #ff72c6;
+  font-size: 42px;
+}
+
+.treasure p {
+  font-size: 20px;
+  line-height: 2;
+}
+
+.final-hint {
+  color: #ff8acb;
+  font-size: 25px !important;
+  text-shadow: 0 0 15px #ff1493;
+}
+
+/* ===== 感謝畫面 ===== */
+
+.thank-you {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background: #050005;
+}
+
+.thank-you h1 {
+  color: #ff72c6;
+  font-size: clamp(35px, 8vw, 75px);
+  letter-spacing: 5px;
+  text-shadow: 0 0 25px #ff1493;
+}
+
+/* ===== 彩帶 ===== */
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 9px;
+  height: 15px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ===== 手機版 ===== */
+
+@media (max-width: 600px) {
+  .stage {
+    padding-top: 90px;
+  }
+
+  .stage h1 {
+    letter-spacing: 4px;
+  }
+
+  .birthday-card {
+    padding: 30px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 舞台首頁 -->
+
+<section class="stage" id="stage">
+
+  <div class="light left"></div>
+  <div class="light right"></div>
+
   <h1>AHYEON STAGE</h1>
-  <p>ARE YOU READY?</p>
+
+  <div class="subtitle">
+    BABYMONSTER ♡ SPECIAL PERFORMANCE
+  </div>
 
   <div class="video-container">
+
     <iframe
       src="https://www.youtube.com/embed/jPS1dDnyxTQ?start=1"
       title="AHYEON Stage"
       allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
       allowfullscreen>
     </iframe>
+
   </div>
-</div>
-}
 
-.container {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-}
-
-.card {
-    width: 100%;
-    max-width: 480px;
-    padding: 35px 24px;
-    border: 1px solid #ff8ac5;
-    border-radius: 25px;
-    background: rgba(20, 10, 20, 0.9);
-    box-shadow: 0 0 35px #ff4fa477;
-    animation: glow 3s infinite alternate;
-    z-index: 2;
-}
-
-@keyframes glow {
-    from { box-shadow: 0 0 15px #ff4fa455; }
-    to { box-shadow: 0 0 40px #ff4fa4aa; }
-}
-
-h1 {
-    color: #ff8ac5;
-    letter-spacing: 2px;
-}
-
-h2 {
-    color: #ffc1df;
-}
-
-.subtitle {
-    color: #d9b4ca;
-    letter-spacing: 4px;
-    font-size: 12px;
-}
-
-button {
-    background: linear-gradient(135deg, #ff5ca8, #b52b73);
-    color: white;
-    border: none;
-    padding: 14px 27px;
-    border-radius: 30px;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 15px;
-    transition: .3s;
-}
-
-button:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 20px #ff5ca8;
-}
-
-.gift {
-    font-size: 100px;
-    cursor: pointer;
-    animation: bounce 1.5s infinite;
-}
-
-@keyframes bounce {
-    50% { transform: translateY(-12px); }
-}
-
-.hidden {
-    display: none !important;
-}
-
-.big-cake {
-    font-size: 85px;
-    margin: 20px;
-}
-
-.message {
-    line-height: 2;
-    color: #ffe0ef;
-}
-
-.sparkle {
-    position: fixed;
-    top: -30px;
-    pointer-events: none;
-    animation: fall linear forwards;
-    z-index: 5;
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
-    }
-}
-
-.star {
-    position: fixed;
-    color: #ffb9dc;
-    animation: twinkle 2s infinite alternate;
-    pointer-events: none;
-}
-
-@keyframes twinkle {
-    from { opacity: .2; }
-    to { opacity: 1; }
-}
-
-.hint {
-    border: 1px dashed #ff8ac5;
-    border-radius: 15px;
-    padding: 20px;
-    margin-top: 20px;
-    background: #ff5ca811;
-    line-height: 2;
-}
-
-.footer {
-    color: #aa8098;
-    font-size: 12px;
-    margin-top: 25px;
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<div class="card">
-
-<!-- PAGE 1 -->
-
-<section id="page1">
-
-<p class="subtitle">BABYMONSTER SPECIAL EDITION</p>
-
-<h1>HAPPY BIRTHDAY</h1>
-
-<h2>🎀 A SPECIAL SURPRISE 🎀</h2>
-
-<p>今天是屬於你的特別日子！</p>
-
-<div class="gift" onclick="openGift()">🎁</div>
-
-<p>點擊禮物盒，開啟你的生日驚喜</p>
-
-<button onclick="openGift()">OPEN MY GIFT ✨</button>
+  <div class="stage-footer">
+    WELCOME TO THE CONCERT
+  </div>
 
 </section>
 
 
-<!-- PAGE 2 -->
+<!-- 演唱會結束畫面 -->
 
-<section id="page2" class="hidden">
+<section class="thank-you" id="thankYou">
 
-<p class="subtitle">MISSION COMPLETE</p>
+  <h1>THANK YOU FOR COMING</h1>
 
-<h1>HAPPY BIRTHDAY!!</h1>
+  <p>THE SHOW IS OVER ♡</p>
 
-<div class="big-cake">🎂</div>
-
-<h2>生日快樂！🩷</h2>
-
-<div class="message">
-
-希望你每天都開開心心！<br>
-
-希望你的願望都能實現！<br>
-
-希望未來的每一天都有驚喜！<br>
-
-也希望你能一直喜歡 BABYMONSTER！🎤
-
-</div>
-
-<h2>✨ YOU ARE SPECIAL ✨</h2>
-
-<p>From your brother ❤️</p>
-
-<button onclick="nextPage()">NEXT SURPRISE →</button>
+  <button onclick="showBirthday()">
+    OPEN YOUR SURPRISE
+  </button>
 
 </section>
 
 
-<!-- PAGE 3 -->
+<!-- 生日卡片 -->
 
-<section id="page3" class="hidden">
+<section class="birthday" id="birthday">
 
-<p class="subtitle">WAIT... ONE MORE THING</p>
+  <h1>HAPPY BIRTHDAY!</h1>
 
-<h1>🎁 SECRET MISSION 🎁</h1>
+  <div class="date">
+    2027.01.22
+  </div>
 
-<h2>你的真正禮物還沒找到！</h2>
+  <div class="birthday-card">
 
-<p class="message">
+    <h2 style="color:#ff72c6;">
+      TO MY DEAR SISTER ♡
+    </h2>
 
-你以為生日驚喜只有這樣嗎？<br>
+    <p>
+      生日快樂！🎂
+      <br>
+      希望妳今天能收到滿滿的祝福。
+      <br>
+      願妳每天都開開心心，
+      <br>
+      遇到喜歡的事情都能勇敢追求。
+      <br>
+      也希望未來的每一天，
+      <br>
+      都能像今天一樣閃閃發光！
+    </p>
 
-其實還有一份真正的禮物！
+    <h2 style="color:#ff72c6;">
+      LOVE YOU ♡
+    </h2>
 
-</p>
+    <button onclick="showTreasure()">
+      FIND YOUR GIFT 🎁
+    </button>
 
-<div class="hint">
-
-🔍 <b>神秘提示</b><br>
-
-每天都有可能經過我，<br>
-
-有時候你會在我面前讀書，<br>
-
-有時候我會陪你寫作業。<br>
-
-<br>
-
-📍 GO TO YOUR ROOM!
-
-</div>
-
-<button onclick="reveal()">揭曉最終任務！</button>
-
-<div id="final" class="hidden">
-
-<h1>🎉 SURPRISE!! 🎉</h1>
-
-<div class="big-cake">🎁</div>
-
-<h2>真正的禮物在你的房間！</h2>
-
-<p class="message">
-
-快去你的書桌附近找找看！<br>
-
-你的生日禮物正在等著你！🩷
-
-</p>
-
-<h1>HAPPY BIRTHDAY!</h1>
-
-</div>
+  </div>
 
 </section>
 
-<div class="footer">
-BABYMONSTER × BIRTHDAY SPECIAL<br>
-MADE WITH LOVE ♡
-</div>
 
-</div>
-</div>
+<!-- 尋寶驚喜 -->
+
+<section class="treasure" id="treasure">
+
+  <h1>ONE LAST SURPRISE...</h1>
+
+  <p>
+    以為驚喜就這樣結束了嗎？♡
+    <br><br>
+    其實有一份真正的禮物，
+    <br>
+    一直都在妳身邊。
+    <br><br>
+    每天都有可能經過我，
+    <br>
+    有時候妳會在我面前讀書，
+    <br>
+    有時候我會陪妳寫作業。
+  </p>
+
+  <p class="final-hint">
+    真正的禮物在妳的房間！
+    <br>
+    快去妳的書桌附近找找看！🎁
+  </p>
+
+  <h2 style="color:#ff72c6;">
+    GOOD LUCK ♡
+  </h2>
+
+</section>
 
 
 <script>
 
-function showPage(page) {
-    document.getElementById("page1").classList.add("hidden");
-    document.getElementById("page2").classList.add("hidden");
-    document.getElementById("page3").classList.add("hidden");
-
-    document.getElementById(page).classList.remove("hidden");
-}
-
-function openGift() {
-    showPage("page2");
-    confetti();
-}
-
-function nextPage() {
-    showPage("page3");
-    confetti();
-}
-
-function reveal() {
-    document.getElementById("final").classList.remove("hidden");
-    confetti();
-}
+/* 彩帶動畫 */
 
 function confetti() {
-    const emojis = ["🎀","✨","🩷","🎉","💗","⭐"];
 
-    for(let i = 0; i < 65; i++) {
-        const el = document.createElement("div");
+  const colors = [
+    "#ff1493",
+    "#ff72c6",
+    "#ffffff",
+    "#d00080",
+    "#ffb6dc"
+  ];
 
-        el.className = "sparkle";
-        el.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+  for (let i = 0; i < 100; i++) {
 
-        el.style.left = Math.random()*100 + "vw";
-        el.style.animationDuration = (2+Math.random()*3)+"s";
-        el.style.fontSize = (15+Math.random()*20)+"px";
+    const piece = document.createElement("div");
 
-        document.body.appendChild(el);
+    piece.className = "confetti";
 
-        setTimeout(() => el.remove(), 5500);
-    }
+    piece.style.left = Math.random() * 100 + "vw";
+
+    piece.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.animationDuration =
+      (Math.random() * 3 + 2) + "s";
+
+    piece.style.animationDelay =
+      Math.random() * 2 + "s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => {
+      piece.remove();
+    }, 6000);
+
+  }
+
 }
 
-// Background stars
 
-for(let i = 0; i < 30; i++) {
-    const star = document.createElement("div");
+/* 切換生日畫面 */
 
-    star.className = "star";
-    star.innerText = "✦";
+function showBirthday() {
 
-    star.style.left = Math.random()*100+"vw";
-    star.style.top = Math.random()*100+"vh";
-    star.style.fontSize = (8+Math.random()*15)+"px";
-    star.style.animationDelay = Math.random()*2+"s";
+  document.getElementById("thankYou").style.display = "none";
 
-    document.body.appendChild(star);
+  document.getElementById("birthday").style.display = "block";
+
+  confetti();
+
+  window.scrollTo(0, 0);
+
+}
+
+
+/* 切換尋寶畫面 */
+
+function showTreasure() {
+
+  document.getElementById("birthday").style.display = "none";
+
+  document.getElementById("treasure").style.display = "block";
+
+  confetti();
+
+  window.scrollTo(0, 0);
+
 }
 
 </script>
