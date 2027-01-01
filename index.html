@@ -3,72 +3,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>芝穎生日快樂 ♡</title>
+<title>芝穎生日驚喜 ♡</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;background:#090711;color:white;
-  font-family:Arial,"Noto Sans TC",sans-serif;
+* {
+  box-sizing: border-box;
 }
-button{
-  border:0;border-radius:30px;padding:14px 25px;
-  background:linear-gradient(100deg,#ff4fa3,#9b5cff);
-  color:white;font-size:16px;font-weight:bold;
-  cursor:pointer;box-shadow:0 0 20px #ff4fa366;
+
+body {
+  margin: 0;
+  background: #100914;
+  color: white;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  text-align: center;
 }
-button:active{transform:scale(.97)}
-.screen{
-  display:none;min-height:100vh;padding:24px;
-  align-items:center;justify-content:center;text-align:center;
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 25px 15px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
 }
-.screen.active{display:flex}
-.stage{
-  background:radial-gradient(ellipse at center,#57204c,#160d25 55%,#05050b);
+
+.screen.active {
+  display: flex;
 }
-.content{width:min(900px,100%)}
-.eyebrow{letter-spacing:5px;color:#ff9acb;font-size:13px}
-h1{
-  font-size:clamp(35px,7vw,68px);
-  text-shadow:0 0 24px #ff4fa3;
+
+h1 {
+  color: #ff78bd;
+  font-size: 32px;
 }
-p{line-height:1.8;color:#f5dce9}
-.video-wrap{
-  width:min(760px,100%);aspect-ratio:16/9;
-  margin:24px auto;border:2px solid #ff69b4;
-  border-radius:18px;overflow:hidden;background:#000;
+
+h2 {
+  color: #ff9bce;
 }
-iframe{width:100%;height:100%;border:0}
-.card{
-  background:#171322;border:1px solid #ff65b2;
-  border-radius:24px;padding:25px;
-  box-shadow:0 0 35px #ff4fa333;
+
+p {
+  line-height: 1.8;
 }
-.photo{
-  width:min(330px,85vw);max-height:440px;
-  object-fit:contain;border-radius:16px;
-  border:3px solid #ff8bc7;
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  margin: 10px;
+  background: #ff4fa3;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 18px #ff3e9b66;
 }
-.hud{
-  display:flex;justify-content:space-between;
-  gap:10px;flex-wrap:wrap;margin:15px 0;
-  color:#ffd5ea;font-weight:bold;
+
+button:hover {
+  background: #ff78bd;
 }
-#gameCanvas{
-  width:100%;height:auto;display:block;
-  background:#161321;border:2px solid #ff65b2;
-  border-radius:18px;touch-action:none;
+
+button:active {
+  transform: scale(.96);
 }
-.help{font-size:14px;color:#d7c3d4}
-.mobile-controls{
-  display:flex;justify-content:center;gap:16px;margin:12px;
+
+.panel {
+  width: min(550px, 95%);
+  padding: 25px;
+  border: 1px solid #ff77bd88;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #32132d, #160e20);
+  box-shadow: 0 0 30px #ff3e9b33;
 }
-.mobile-controls button{width:80px}
-.secondary{background:#292235;box-shadow:none}
-.treasure{
-  padding:24px;border-radius:20px;
-  background:#21172b;border:1px solid #a65d9b;
-  margin:20px auto;max-width:650px;
+
+.small {
+  color: #c9b7c9;
+  font-size: 13px;
+}
+
+.videoBox {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+}
+
+.videoBox iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#gameCanvas {
+  width: min(900px, 96vw);
+  height: auto;
+  border: 2px solid #ff78bd;
+  border-radius: 15px;
+  background: #211329;
+  touch-action: none;
+}
+
+.controls button {
+  width: 90px;
+  user-select: none;
+  touch-action: none;
+}
+
+.cardPhoto {
+  display: block;
+  width: min(300px, 85%);
+  max-height: 430px;
+  object-fit: contain;
+  margin: 20px auto;
+  border: 4px solid #ff9bcf;
+  border-radius: 18px;
+  box-shadow: 0 0 30px #ff58b7;
+  background: #241329;
+}
+
+.birthdayBox {
+  font-size: 55px;
+}
+
+@media(max-width:500px) {
+  h1 {
+    font-size: 27px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
 }
 </style>
 </head>
@@ -76,395 +141,678 @@ iframe{width:100%;height:100%;border:0}
 <body>
 
 <!-- 1. 演唱會 -->
-<section id="concert" class="screen stage active">
-<div class="content">
-  <div class="eyebrow">WELCOME TO THE BIRTHDAY SHOW</div>
-  <h1>芝穎專屬演唱會 ♡</h1>
-  <p>燈光準備就緒！一起享受生日限定舞台！</p>
+<section id="concert" class="screen active">
 
-  <div class="video-wrap">
-    <iframe id="ytplayer"
-      src="https://www.youtube.com/embed/jPS1dDnyxTQ?enablejsapi=1&start=1&rel=0"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      allowfullscreen>
-    </iframe>
+  <div class="panel">
+
+    <h1>芝穎專屬演唱會 ♡</h1>
+
+    <p>WELCOME TO THE CONCERT</p>
+
+    <div class="videoBox">
+      <iframe
+        id="concertVideo"
+        src="https://www.youtube.com/embed/jPS1dDnyxTQ?enablejsapi=1&start=1&rel=0"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <p class="small">
+      影片結束後會自動進入下一關
+    </p>
+
+    <button onclick="showScreen('thank')">
+      跳過演唱會 →
+    </button>
+
   </div>
 
-  <button onclick="showThankYou()">跳過演唱會 →</button>
-</div>
 </section>
+
 
 <!-- 2. 演唱會結束 -->
 <section id="thank" class="screen">
-<div class="content">
-  <div class="eyebrow">SHOW TIME IS OVER</div>
-  <h1>THANK YOU<br>FOR COMING!</h1>
-  <p>芝穎，準備好開啟生日任務了嗎？</p>
-  <button onclick="startGame()">開始賽車任務 🏎️</button>
-</div>
+
+  <div class="panel">
+
+    <h1>THANK YOU FOR COMING ♡</h1>
+
+    <p>
+      演唱會結束！<br>
+      接下來還有一個特別任務。
+    </p>
+
+    <button onclick="startGame()">
+      開始任務 →
+    </button>
+
+  </div>
+
 </section>
 
-<!-- 3. 2D 賽車 -->
+
+<!-- 3. 賽車遊戲 -->
 <section id="game" class="screen">
-<div class="content">
-  <div class="eyebrow">BIRTHDAY MINI GAME</div>
+
   <h1>AHYEON CARD RUSH</h1>
-  <p>收集 5 片小卡碎片！</p>
-
-  <div class="hud">
-    <span>小卡：<b id="score">0 / 5</b></span>
-    <span>距離：<b id="distance">0%</b></span>
-    <span>碰撞：<b id="hits">0</b></span>
-  </div>
-
-  <canvas id="gameCanvas" width="960" height="440"></canvas>
-
-  <p class="help">
-    鍵盤：↑ ↓ 或 W、S 移動<br>
-    手機：使用下方按鈕
-  </p>
-
-  <div class="mobile-controls">
-    <button class="secondary" id="upBtn">▲</button>
-    <button class="secondary" id="downBtn">▼</button>
-  </div>
-
-  <button class="secondary" onclick="resetGame()">重新開始</button>
-</div>
-</section>
-
-<!-- 4. 小卡收集完成 -->
-<section id="complete" class="screen">
-<div class="content card">
-  <div class="eyebrow">MISSION COMPLETE</div>
-  <h1>小卡拼圖完成！</h1>
-  <p>成功收集全部 5 片碎片！</p>
-
-  <img class="photo" src="ahyeon-card.webp" alt="收藏小卡">
-
-  <p>恭喜完成收藏！♡</p>
-  <button onclick="showBirthday()">領取生日驚喜 →</button>
-</div>
-</section>
-
-<!-- 5. 芝穎生日卡片 -->
-<section id="birthday" class="screen stage">
-<div class="content card">
-  <div class="eyebrow">HAPPY BIRTHDAY</div>
-  <h1>Happy Birthday 芝穎！</h1>
-  <h2>2027.01.22</h2>
 
   <p>
-    祝妳新的一歲每天都開開心心！<br>
-    喜歡的事情都能順利實現！<br>
-    今天妳就是全場最閃耀的主角 ♡
+    收集 5 片小卡碎片！
   </p>
 
-  <button onclick="showTreasure()">下一步：尋找生日禮物 ✨</button>
-</div>
+  <p>
+    已收集：
+    <span id="score">0</span> / 5
+  </p>
+
+  <canvas
+    id="gameCanvas"
+    width="900"
+    height="450">
+  </canvas>
+
+  <div class="controls">
+
+    <button
+      id="upButton"
+      onpointerdown="setMove('up',true)"
+      onpointerup="setMove('up',false)"
+      onpointerleave="setMove('up',false)"
+      onpointercancel="setMove('up',false)">
+      ▲
+    </button>
+
+    <button
+      id="downButton"
+      onpointerdown="setMove('down',true)"
+      onpointerup="setMove('down',false)"
+      onpointerleave="setMove('down',false)"
+      onpointercancel="setMove('down',false)">
+      ▼
+    </button>
+
+  </div>
+
+  <p class="small">
+    電腦：↑ ↓ 或 W S<br>
+    手機：使用上下按鈕
+  </p>
+
 </section>
 
-<!-- 6. 尋寶 -->
+
+<!-- 4. 拼圖完成 -->
+<section id="complete" class="screen">
+
+  <div class="panel">
+
+    <h1>MISSION COMPLETE!</h1>
+
+    <p>
+      恭喜！你成功收集全部 5 片碎片！
+    </p>
+
+    <!-- 完整小卡照片 -->
+    <img
+      class="cardPhoto"
+      src="./ahyeon-card.webp"
+      alt="AHYEON 收藏小卡"
+      onerror="this.alt='圖片載入失敗，請確認照片檔案名稱與位置';"
+    >
+
+    <h2>小卡拼圖完成！</h2>
+
+    <p>恭喜完成收藏！♡</p>
+
+    <button
+      type="button"
+      id="collectButton"
+      onclick="collectCard()">
+      ♡ 收藏
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- 5. 生日卡片 -->
+<section id="birthday" class="screen">
+
+  <div class="panel">
+
+    <h1>Happy Birthday 芝穎！</h1>
+
+    <h2>🎂 2027.01.22 🎂</h2>
+
+    <div class="birthdayBox">
+      🎀 🎁 🎉
+    </div>
+
+    <p>
+      芝穎，生日快樂！<br>
+      希望妳每天都開開心心，<br>
+      未來也能實現自己的願望！<br>
+      今天是屬於妳的特別日子 ♡
+    </p>
+
+    <button onclick="showScreen('treasure')">
+      尋找最後的驚喜 →
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- 6. 最後尋寶 -->
 <section id="treasure" class="screen">
-<div class="content">
-  <div class="eyebrow">FINAL MISSION</div>
-  <h1>最後的生日任務！</h1>
 
-  <p>真正的驚喜不在螢幕裡，而是在某個熟悉的地方……</p>
+  <div class="panel">
 
-  <div class="treasure">
-    提示 1：每天都有可能經過我，
-    有時候妳會在我面前讀書，
-    有時候我會陪妳寫作業。
+    <h1>FINAL TREASURE 🎁</h1>
+
+    <p>恭喜完成所有任務！</p>
+
+    <h2>最後的禮物提示：</h2>
+
+    <p style="font-size:22px">
+      真正的生日禮物，<br>
+      就藏在妳房間的書桌附近喔！♡
+    </p>
+
+    <div class="birthdayBox">
+      🎁
+    </div>
+
+    <h2>HAPPY BIRTHDAY！</h2>
+
   </div>
 
-  <div class="treasure">
-    最終提示：真正的禮物在妳的房間！
-    快去妳的書桌附近找找看！
-  </div>
-
-  <h2>芝穎，生日快樂！♡</h2>
-</div>
 </section>
 
-<script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
-/* 畫面切換 */
-const screenIds=[
-  "concert","thank","game","complete","birthday","treasure"
-];
 
-function show(id){
-  screenIds.forEach(name=>{
-    document.getElementById(name)
-      .classList.toggle("active",name===id);
+/* =========================
+   畫面切換
+========================= */
+
+function showScreen(id) {
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
   });
+
+  document.getElementById(id).classList.add("active");
+
 }
 
-/* YouTube 播放結束偵測 */
+
+/* =========================
+   YouTube 影片結束偵測
+========================= */
+
 let ytPlayer;
 
-function onYouTubeIframeAPIReady(){
-  ytPlayer=new YT.Player("ytplayer",{
-    events:{
-      onStateChange:function(event){
-        if(event.data===YT.PlayerState.ENDED){
-          showThankYou();
+function onYouTubeIframeAPIReady() {
+
+  ytPlayer = new YT.Player("concertVideo", {
+
+    events: {
+
+      onStateChange: function(event) {
+
+        if (event.data === YT.PlayerState.ENDED) {
+          showScreen("thank");
         }
+
       }
+
     }
-  });
-}
 
-function showThankYou(){
-  try{
-    if(ytPlayer)ytPlayer.stopVideo();
-  }catch(e){}
-  show("thank");
-}
-
-/* 遊戲設定 */
-const canvas=document.getElementById("gameCanvas");
-const ctx=canvas.getContext("2d");
-
-const cardImage=new Image();
-cardImage.src="ahyeon-card.webp";
-
-let carY=220;
-let items=[];
-let score=0;
-let hits=0;
-let progress=0;
-let frame=0;
-let running=false;
-let keys={};
-
-const lanes=[115,220,325];
-
-function updateHud(){
-  document.getElementById("score").textContent=score+" / 5";
-  document.getElementById("distance").textContent=
-    Math.min(100,Math.floor(progress/9))+"%";
-  document.getElementById("hits").textContent=hits;
-}
-
-function startGame(){
-  show("game");
-  resetGame();
-}
-
-function resetGame(){
-  carY=220;
-  items=[];
-  score=0;
-  hits=0;
-  progress=0;
-  frame=0;
-  running=true;
-  updateHud();
-  requestAnimationFrame(loop);
-}
-
-/* 鍵盤控制 */
-window.addEventListener("keydown",e=>{
-  keys[e.key.toLowerCase()]=true;
-});
-
-window.addEventListener("keyup",e=>{
-  keys[e.key.toLowerCase()]=false;
-});
-
-/* 手機控制 */
-function holdButton(id,key){
-  const btn=document.getElementById(id);
-
-  btn.addEventListener("pointerdown",e=>{
-    e.preventDefault();
-    keys[key]=true;
   });
 
-  ["pointerup","pointerleave","pointercancel"].forEach(event=>{
-    btn.addEventListener(event,()=>keys[key]=false);
-  });
 }
 
-holdButton("upBtn","arrowup");
-holdButton("downBtn","arrowdown");
+const youtubeScript = document.createElement("script");
 
-/* 道路 */
-function drawRoad(){
-  ctx.fillStyle="#242033";
-  ctx.fillRect(0,55,960,330);
+youtubeScript.src = "https://www.youtube.com/iframe_api";
 
-  ctx.strokeStyle="#5b5269";
-  ctx.lineWidth=4;
-  ctx.setLineDash([28,22]);
+document.head.appendChild(youtubeScript);
 
-  [165,275].forEach(y=>{
+
+/* =========================
+   小卡圖片載入
+========================= */
+
+const cardImage = new Image();
+
+cardImage.src = "./ahyeon-card.webp";
+
+
+/* =========================
+   賽車遊戲
+========================= */
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let player = {
+  x: 100,
+  y: 200,
+  w: 65,
+  h: 35
+};
+
+let items = [];
+
+let score = 0;
+let running = false;
+let frame = 0;
+
+let moveUp = false;
+let moveDown = false;
+
+
+/* 開始遊戲 */
+
+function startGame() {
+
+  score = 0;
+  frame = 0;
+
+  items = [];
+
+  player.y = 200;
+
+  running = true;
+
+  moveUp = false;
+  moveDown = false;
+
+  document.getElementById("score").textContent = 0;
+
+  showScreen("game");
+
+  requestAnimationFrame(gameLoop);
+
+}
+
+
+/* 手機按鈕 */
+
+function setMove(direction, value) {
+
+  if (direction === "up") {
+    moveUp = value;
+  }
+
+  if (direction === "down") {
+    moveDown = value;
+  }
+
+}
+
+
+/* 背景 */
+
+function drawBackground() {
+
+  ctx.fillStyle = "#211329";
+
+  ctx.fillRect(0, 0, 900, 450);
+
+  // 道路線條
+  ctx.strokeStyle = "#53304f";
+  ctx.lineWidth = 2;
+
+  for (let y = 100; y < 450; y += 100) {
+
     ctx.beginPath();
-    ctx.moveTo(0,y);
-    ctx.lineTo(960,y);
+    ctx.moveTo(0, y);
+    ctx.lineTo(900, y);
     ctx.stroke();
-  });
 
-  ctx.setLineDash([]);
+  }
 
-  ctx.fillStyle="#ff65b2";
-  ctx.fillRect(0,52,960,5);
-  ctx.fillRect(0,383,960,5);
+  // 移動的道路裝飾
+  ctx.fillStyle = "#ff75b8";
+
+  for (let x = 0; x < 900; x += 80) {
+
+    let position = (x - frame * 5) % 900;
+
+    if (position < 0) position += 900;
+
+    ctx.fillRect(position, 220, 40, 4);
+
+  }
+
 }
+
 
 /* 玩家賽車 */
-function drawCar(){
-  ctx.fillStyle="#ff4fa3";
+
+function drawPlayer() {
+
+  // 車身
+  ctx.fillStyle = "#ff58ad";
+
+  ctx.fillRect(
+    player.x,
+    player.y,
+    player.w,
+    player.h
+  );
+
+  // 車窗
+  ctx.fillStyle = "#ffffff";
+
+  ctx.fillRect(
+    player.x + 38,
+    player.y + 6,
+    17,
+    10
+  );
+
+  // 車輪
+  ctx.fillStyle = "#17101d";
+
   ctx.beginPath();
-  ctx.roundRect(72,carY-22,100,44,12);
+
+  ctx.arc(
+    player.x + 15,
+    player.y + 35,
+    9,
+    0,
+    Math.PI * 2
+  );
+
+  ctx.arc(
+    player.x + 50,
+    player.y + 35,
+    9,
+    0,
+    Math.PI * 2
+  );
+
   ctx.fill();
 
-  ctx.fillStyle="#ffd8ed";
-  ctx.fillRect(94,carY-16,42,32);
-
-  ctx.fillStyle="#fff";
-  ctx.fillRect(78,carY-15,9,8);
-  ctx.fillRect(78,carY+7,9,8);
-
-  ctx.fillStyle="#17101d";
-  ctx.fillRect(91,carY-28,22,8);
-  ctx.fillRect(91,carY+20,22,8);
 }
 
-/* 生成小卡或障礙物 */
-function spawn(){
-  const y=lanes[Math.floor(Math.random()*lanes.length)];
 
-  if(Math.random()<0.68){
-    items.push({
-      x:1000,
-      y:y,
-      type:"card"
-    });
-  }else{
-    items.push({
-      x:1000,
-      y:y,
-      type:"cone"
-    });
-  }
+/* 生成物件 */
+
+function spawnItem() {
+
+  const isCard = Math.random() > 0.3;
+
+  items.push({
+
+    x: 920,
+
+    y: 55 + Math.random() * 330,
+
+    type: isCard ? "card" : "cone",
+
+    piece: score,
+
+    size: 35
+
+  });
+
 }
 
-/* 畫出小卡碎片 */
-function drawItem(o){
-  if(o.type==="card"){
-    ctx.save();
 
-    ctx.shadowColor="#ff62b7";
-    ctx.shadowBlur=18;
+/* 畫出物件 */
 
-    ctx.fillStyle="#ffe2f1";
-    ctx.fillRect(o.x-21,o.y-27,42,54);
+function drawItems() {
 
-    if(cardImage.complete && cardImage.naturalWidth){
-      const sw=cardImage.naturalWidth/5;
-      const piece=score%5;
+  items.forEach(item => {
 
-      ctx.drawImage(
-        cardImage,
-        piece*sw,0,
-        sw,cardImage.naturalHeight,
-        o.x-18,o.y-24,
-        36,48
-      );
-    }else{
-      ctx.fillStyle="#ff278f";
-      ctx.font="bold 25px Arial";
-      ctx.fillText("♡",o.x-12,o.y+9);
+    if (item.type === "card") {
+
+      ctx.save();
+
+      ctx.fillStyle = "#ff9ccc";
+
+      ctx.fillRect(item.x, item.y, 34, 42);
+
+      if (cardImage.complete && cardImage.naturalWidth > 0) {
+
+        const pieceWidth = cardImage.naturalWidth / 5;
+
+        const index = Math.min(item.piece, 4);
+
+        ctx.drawImage(
+          cardImage,
+          index * pieceWidth,
+          0,
+          pieceWidth,
+          cardImage.naturalHeight,
+          item.x + 2,
+          item.y + 2,
+          30,
+          38
+        );
+
+      } else {
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "22px Arial";
+        ctx.fillText("★", item.x + 6, item.y + 28);
+
+      }
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.strokeRect(item.x, item.y, 34, 42);
+
+      ctx.restore();
+
+    } else {
+
+      // 三角錐障礙物
+      ctx.fillStyle = "#ff9c45";
+
+      ctx.beginPath();
+
+      ctx.moveTo(item.x + 17, item.y);
+      ctx.lineTo(item.x + 34, item.y + 34);
+      ctx.lineTo(item.x, item.y + 34);
+
+      ctx.closePath();
+      ctx.fill();
+
     }
 
-    ctx.strokeStyle="#ff4fa3";
-    ctx.lineWidth=3;
-    ctx.strokeRect(o.x-21,o.y-27,42,54);
+  });
 
-    ctx.restore();
-
-  }else{
-    ctx.fillStyle="#ffad45";
-    ctx.beginPath();
-    ctx.moveTo(o.x,o.y-23);
-    ctx.lineTo(o.x-20,o.y+20);
-    ctx.lineTo(o.x+20,o.y+20);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle="#fff";
-    ctx.fillRect(o.x-12,o.y+2,24,5);
-  }
 }
 
+
+/* 碰撞判定 */
+
+function collision(a, b) {
+
+  return (
+    a.x < b.x + 34 &&
+    a.x + a.w > b.x &&
+    a.y < b.y + 42 &&
+    a.y + a.h > b.y
+  );
+
+}
+
+
 /* 遊戲主迴圈 */
-function loop(){
-  if(!running)return;
+
+function gameLoop() {
+
+  if (!running) return;
 
   frame++;
 
-  if(keys["arrowup"]||keys["w"])carY-=4.2;
-  if(keys["arrowdown"]||keys["s"])carY+=4.2;
+  drawBackground();
 
-  carY=Math.max(85,Math.min(355,carY));
 
-  progress++;
-
-  if(frame%65===0)spawn();
-
-  ctx.clearRect(0,0,960,440);
-
-  drawRoad();
-  drawCar();
-
-  for(let i=items.length-1;i>=0;i--){
-    const o=items[i];
-
-    o.x-=5.2;
-    drawItem(o);
-
-    if(Math.abs(o.x-145)<42 && Math.abs(o.y-carY)<34){
-
-      if(o.type==="card"){
-        score++;
-        updateHud();
-
-        if(score>=5){
-          running=false;
-          show("complete");
-          return;
-        }
-
-      }else{
-        hits++;
-        updateHud();
-      }
-
-      items.splice(i,1);
-      continue;
-    }
-
-    if(o.x<-40){
-      items.splice(i,1);
-    }
+  // 上下移動
+  if (moveUp) {
+    player.y -= 5;
   }
 
-  updateHud();
-  requestAnimationFrame(loop);
+  if (moveDown) {
+    player.y += 5;
+  }
+
+  player.y = Math.max(
+    5,
+    Math.min(400, player.y)
+  );
+
+
+  // 生成物件
+  if (frame % 65 === 0) {
+    spawnItem();
+  }
+
+
+  // 物件往左移動
+  items.forEach(item => {
+    item.x -= 5;
+  });
+
+
+  // 移除離開畫面的物件
+  items = items.filter(item => item.x > -50);
+
+
+  // 碰撞
+  for (let i = items.length - 1; i >= 0; i--) {
+
+    const item = items[i];
+
+    if (collision(player, item)) {
+
+      if (item.type === "card") {
+
+        score++;
+
+        document.getElementById("score").textContent = score;
+
+        items.splice(i, 1);
+
+        if (score >= 5) {
+
+          running = false;
+
+          showScreen("complete");
+
+          return;
+
+        }
+
+      } else {
+
+        // 撞到障礙物稍微彈開
+        player.y = Math.min(400, player.y + 25);
+
+        items.splice(i, 1);
+
+      }
+
+    }
+
+  }
+
+
+  drawItems();
+
+  drawPlayer();
+
+  requestAnimationFrame(gameLoop);
+
 }
 
-/* 生日流程 */
-function showBirthday(){
-  show("birthday");
+
+/* =========================
+   鍵盤控制
+========================= */
+
+document.addEventListener("keydown", function(e) {
+
+  if (
+    ["ArrowUp", "ArrowDown", " "].includes(e.key)
+  ) {
+    e.preventDefault();
+  }
+
+  if (
+    e.key === "ArrowUp" ||
+    e.key.toLowerCase() === "w"
+  ) {
+    moveUp = true;
+  }
+
+  if (
+    e.key === "ArrowDown" ||
+    e.key.toLowerCase() === "s"
+  ) {
+    moveDown = true;
+  }
+
+});
+
+
+document.addEventListener("keyup", function(e) {
+
+  if (
+    e.key === "ArrowUp" ||
+    e.key.toLowerCase() === "w"
+  ) {
+    moveUp = false;
+  }
+
+  if (
+    e.key === "ArrowDown" ||
+    e.key.toLowerCase() === "s"
+  ) {
+    moveDown = false;
+  }
+
+});
+
+
+/* =========================
+   收藏按鈕
+========================= */
+
+function collectCard() {
+
+  const button = document.getElementById("collectButton");
+
+  button.textContent = "✓ 已收藏！";
+
+  button.disabled = true;
+
+  setTimeout(function() {
+
+    showBirthday();
+
+  }, 500);
+
 }
 
-function showTreasure(){
-  show("treasure");
+
+/* 生日卡片 */
+
+function showBirthday() {
+
+  showScreen("birthday");
+
 }
+
 </script>
 
 </body>
