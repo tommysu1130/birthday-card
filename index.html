@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>雅嫻生日快樂 ♡</title>
+<title>芝穎生日快樂 ♡</title>
 
 <style>
 *{box-sizing:border-box}
@@ -14,14 +14,13 @@ body{
 button{
   border:0;border-radius:30px;padding:14px 25px;
   background:linear-gradient(100deg,#ff4fa3,#9b5cff);
-  color:white;font-size:16px;font-weight:bold;cursor:pointer;
-  box-shadow:0 0 20px #ff4fa366;
+  color:white;font-size:16px;font-weight:bold;
+  cursor:pointer;box-shadow:0 0 20px #ff4fa366;
 }
 button:active{transform:scale(.97)}
 .screen{
   display:none;min-height:100vh;padding:24px;
-  align-items:center;justify-content:center;
-  text-align:center;
+  align-items:center;justify-content:center;text-align:center;
 }
 .screen.active{display:flex}
 .stage{
@@ -76,11 +75,11 @@ iframe{width:100%;height:100%;border:0}
 
 <body>
 
-<!-- 演唱會 -->
+<!-- 1. 演唱會 -->
 <section id="concert" class="screen stage active">
 <div class="content">
   <div class="eyebrow">WELCOME TO THE BIRTHDAY SHOW</div>
-  <h1>雅嫻專屬演唱會 ♡</h1>
+  <h1>芝穎專屬演唱會 ♡</h1>
   <p>燈光準備就緒！一起享受生日限定舞台！</p>
 
   <div class="video-wrap">
@@ -95,22 +94,22 @@ iframe{width:100%;height:100%;border:0}
 </div>
 </section>
 
-<!-- 演唱會結束 -->
+<!-- 2. 演唱會結束 -->
 <section id="thank" class="screen">
 <div class="content">
   <div class="eyebrow">SHOW TIME IS OVER</div>
   <h1>THANK YOU<br>FOR COMING!</h1>
-  <p>準備好開啟生日任務了嗎？</p>
+  <p>芝穎，準備好開啟生日任務了嗎？</p>
   <button onclick="startGame()">開始賽車任務 🏎️</button>
 </div>
 </section>
 
-<!-- 2D 賽車 -->
+<!-- 3. 2D 賽車 -->
 <section id="game" class="screen">
 <div class="content">
   <div class="eyebrow">BIRTHDAY MINI GAME</div>
   <h1>AHYEON CARD RUSH</h1>
-  <p>收集 5 片雅嫻小卡碎片！</p>
+  <p>收集 5 片小卡碎片！</p>
 
   <div class="hud">
     <span>小卡：<b id="score">0 / 5</b></span>
@@ -134,25 +133,25 @@ iframe{width:100%;height:100%;border:0}
 </div>
 </section>
 
-<!-- 拼圖完成 -->
+<!-- 4. 小卡收集完成 -->
 <section id="complete" class="screen">
 <div class="content card">
   <div class="eyebrow">MISSION COMPLETE</div>
   <h1>小卡拼圖完成！</h1>
   <p>成功收集全部 5 片碎片！</p>
 
-  <img class="photo" src="ahyeon-card.webp" alt="生日小卡">
+  <img class="photo" src="ahyeon-card.webp" alt="收藏小卡">
 
-  <p>這是雅嫻的專屬生日小卡 ♡</p>
+  <p>恭喜完成收藏！♡</p>
   <button onclick="showBirthday()">領取生日驚喜 →</button>
 </div>
 </section>
 
-<!-- 生日卡片 -->
+<!-- 5. 芝穎生日卡片 -->
 <section id="birthday" class="screen stage">
 <div class="content card">
   <div class="eyebrow">HAPPY BIRTHDAY</div>
-  <h1>Happy Birthday 雅嫻！</h1>
+  <h1>Happy Birthday 芝穎！</h1>
   <h2>2027.01.22</h2>
 
   <p>
@@ -165,7 +164,7 @@ iframe{width:100%;height:100%;border:0}
 </div>
 </section>
 
-<!-- 尋寶 -->
+<!-- 6. 尋寶 -->
 <section id="treasure" class="screen">
 <div class="content">
   <div class="eyebrow">FINAL MISSION</div>
@@ -184,7 +183,7 @@ iframe{width:100%;height:100%;border:0}
     快去妳的書桌附近找找看！
   </div>
 
-  <h2>祝妳生日快樂 ♡</h2>
+  <h2>芝穎，生日快樂！♡</h2>
 </div>
 </section>
 
@@ -225,7 +224,7 @@ function showThankYou(){
   show("thank");
 }
 
-/* 遊戲 */
+/* 遊戲設定 */
 const canvas=document.getElementById("gameCanvas");
 const ctx=canvas.getContext("2d");
 
@@ -240,7 +239,6 @@ let progress=0;
 let frame=0;
 let running=false;
 let keys={};
-let nextPiece=0;
 
 const lanes=[115,220,325];
 
@@ -263,7 +261,6 @@ function resetGame(){
   hits=0;
   progress=0;
   frame=0;
-  nextPiece=0;
   running=true;
   updateHud();
   requestAnimationFrame(loop);
@@ -337,18 +334,16 @@ function drawCar(){
   ctx.fillRect(91,carY+20,22,8);
 }
 
-/* 生成物件 */
+/* 生成小卡或障礙物 */
 function spawn(){
   const y=lanes[Math.floor(Math.random()*lanes.length)];
 
-  if(nextPiece<5 && Math.random()<0.68){
+  if(Math.random()<0.68){
     items.push({
       x:1000,
       y:y,
-      type:"card",
-      piece:nextPiece
+      type:"card"
     });
-    nextPiece++;
   }else{
     items.push({
       x:1000,
@@ -371,14 +366,19 @@ function drawItem(o){
 
     if(cardImage.complete && cardImage.naturalWidth){
       const sw=cardImage.naturalWidth/5;
+      const piece=score%5;
 
       ctx.drawImage(
         cardImage,
-        o.piece*sw,0,
+        piece*sw,0,
         sw,cardImage.naturalHeight,
         o.x-18,o.y-24,
         36,48
       );
+    }else{
+      ctx.fillStyle="#ff278f";
+      ctx.font="bold 25px Arial";
+      ctx.fillText("♡",o.x-12,o.y+9);
     }
 
     ctx.strokeStyle="#ff4fa3";
@@ -427,7 +427,6 @@ function loop(){
     o.x-=5.2;
     drawItem(o);
 
-    /* 撞到物件 */
     if(Math.abs(o.x-145)<42 && Math.abs(o.y-carY)<34){
 
       if(o.type==="card"){
@@ -458,7 +457,7 @@ function loop(){
   requestAnimationFrame(loop);
 }
 
-/* 生日卡片 */
+/* 生日流程 */
 function showBirthday(){
   show("birthday");
 }
