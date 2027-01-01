@@ -65,6 +65,11 @@ button:active {
   transform: scale(.96);
 }
 
+button:disabled {
+  opacity: .7;
+  cursor: default;
+}
+
 .panel {
   width: min(550px, 95%);
   padding: 25px;
@@ -142,11 +147,9 @@ button:active {
 
 <!-- 1. 演唱會 -->
 <section id="concert" class="screen active">
-
   <div class="panel">
 
     <h1>芝穎專屬演唱會 ♡</h1>
-
     <p>WELCOME TO THE CONCERT</p>
 
     <div class="videoBox">
@@ -158,22 +161,18 @@ button:active {
       </iframe>
     </div>
 
-    <p class="small">
-      影片結束後會自動進入下一關
-    </p>
+    <p class="small">影片結束後會自動進入下一關</p>
 
     <button onclick="showScreen('thank')">
       跳過演唱會 →
     </button>
 
   </div>
-
 </section>
 
 
 <!-- 2. 演唱會結束 -->
 <section id="thank" class="screen">
-
   <div class="panel">
 
     <h1>THANK YOU FOR COMING ♡</h1>
@@ -188,7 +187,6 @@ button:active {
     </button>
 
   </div>
-
 </section>
 
 
@@ -197,25 +195,18 @@ button:active {
 
   <h1>AHYEON CARD RUSH</h1>
 
-  <p>
-    收集 5 片小卡碎片！
-  </p>
+  <p>收集 5 片小卡碎片！</p>
 
   <p>
     已收集：
     <span id="score">0</span> / 5
   </p>
 
-  <canvas
-    id="gameCanvas"
-    width="900"
-    height="450">
-  </canvas>
+  <canvas id="gameCanvas" width="900" height="450"></canvas>
 
   <div class="controls">
 
     <button
-      id="upButton"
       onpointerdown="setMove('up',true)"
       onpointerup="setMove('up',false)"
       onpointerleave="setMove('up',false)"
@@ -224,7 +215,6 @@ button:active {
     </button>
 
     <button
-      id="downButton"
       onpointerdown="setMove('down',true)"
       onpointerup="setMove('down',false)"
       onpointerleave="setMove('down',false)"
@@ -249,17 +239,19 @@ button:active {
 
     <h1>MISSION COMPLETE!</h1>
 
-    <p>
-      恭喜！你成功收集全部 5 片碎片！
-    </p>
+    <p>成功收集全部 5 片碎片！</p>
 
-    <!-- 完整小卡照片 -->
+    <!-- 小卡照片 -->
     <img
+      id="finalCard"
       class="cardPhoto"
       src="./ahyeon-card.webp"
       alt="AHYEON 收藏小卡"
-      onerror="this.alt='圖片載入失敗，請確認照片檔案名稱與位置';"
     >
+
+    <p id="photoError" class="small" style="display:none">
+      照片載入失敗，請確認圖片檔名與格式。
+    </p>
 
     <h2>小卡拼圖完成！</h2>
 
@@ -286,9 +278,7 @@ button:active {
 
     <h2>🎂 2027.01.22 🎂</h2>
 
-    <div class="birthdayBox">
-      🎀 🎁 🎉
-    </div>
+    <div class="birthdayBox">🎀 🎁 🎉</div>
 
     <p>
       芝穎，生日快樂！<br>
@@ -322,9 +312,7 @@ button:active {
       就藏在妳房間的書桌附近喔！♡
     </p>
 
-    <div class="birthdayBox">
-      🎁
-    </div>
+    <div class="birthdayBox">🎁</div>
 
     <h2>HAPPY BIRTHDAY！</h2>
 
@@ -351,7 +339,7 @@ function showScreen(id) {
 
 
 /* =========================
-   YouTube 影片結束偵測
+   YouTube 播放結束偵測
 ========================= */
 
 let ytPlayer;
@@ -384,12 +372,24 @@ document.head.appendChild(youtubeScript);
 
 
 /* =========================
-   小卡圖片載入
+   小卡圖片
 ========================= */
+
+// 如果照片是 JPG 或 PNG，請修改下面這一行
+// 例如：cardImage.src = "./IMG_1234.jpg";
 
 const cardImage = new Image();
 
 cardImage.src = "./ahyeon-card.webp";
+
+cardImage.onload = function() {
+  console.log("小卡照片載入成功！");
+};
+
+cardImage.onerror = function() {
+  console.log("小卡照片載入失敗，請檢查檔名！");
+  document.getElementById("photoError").style.display = "block";
+};
 
 
 /* =========================
@@ -461,10 +461,8 @@ function setMove(direction, value) {
 function drawBackground() {
 
   ctx.fillStyle = "#211329";
-
   ctx.fillRect(0, 0, 900, 450);
 
-  // 道路線條
   ctx.strokeStyle = "#53304f";
   ctx.lineWidth = 2;
 
@@ -477,7 +475,6 @@ function drawBackground() {
 
   }
 
-  // 移動的道路裝飾
   ctx.fillStyle = "#ff75b8";
 
   for (let x = 0; x < 900; x += 80) {
@@ -497,7 +494,6 @@ function drawBackground() {
 
 function drawPlayer() {
 
-  // 車身
   ctx.fillStyle = "#ff58ad";
 
   ctx.fillRect(
@@ -507,7 +503,6 @@ function drawPlayer() {
     player.h
   );
 
-  // 車窗
   ctx.fillStyle = "#ffffff";
 
   ctx.fillRect(
@@ -517,26 +512,12 @@ function drawPlayer() {
     10
   );
 
-  // 車輪
   ctx.fillStyle = "#17101d";
 
   ctx.beginPath();
 
-  ctx.arc(
-    player.x + 15,
-    player.y + 35,
-    9,
-    0,
-    Math.PI * 2
-  );
-
-  ctx.arc(
-    player.x + 50,
-    player.y + 35,
-    9,
-    0,
-    Math.PI * 2
-  );
+  ctx.arc(player.x + 15, player.y + 35, 9, 0, Math.PI * 2);
+  ctx.arc(player.x + 50, player.y + 35, 9, 0, Math.PI * 2);
 
   ctx.fill();
 
@@ -557,8 +538,6 @@ function spawnItem() {
 
     type: isCard ? "card" : "cone",
 
-    piece: score,
-
     size: 35
 
   });
@@ -574,46 +553,21 @@ function drawItems() {
 
     if (item.type === "card") {
 
-      ctx.save();
-
       ctx.fillStyle = "#ff9ccc";
 
       ctx.fillRect(item.x, item.y, 34, 42);
 
-      if (cardImage.complete && cardImage.naturalWidth > 0) {
-
-        const pieceWidth = cardImage.naturalWidth / 5;
-
-        const index = Math.min(item.piece, 4);
-
-        ctx.drawImage(
-          cardImage,
-          index * pieceWidth,
-          0,
-          pieceWidth,
-          cardImage.naturalHeight,
-          item.x + 2,
-          item.y + 2,
-          30,
-          38
-        );
-
-      } else {
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "22px Arial";
-        ctx.fillText("★", item.x + 6, item.y + 28);
-
-      }
-
       ctx.strokeStyle = "#ffffff";
+
       ctx.strokeRect(item.x, item.y, 34, 42);
 
-      ctx.restore();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "22px Arial";
+
+      ctx.fillText("★", item.x + 6, item.y + 28);
 
     } else {
 
-      // 三角錐障礙物
       ctx.fillStyle = "#ff9c45";
 
       ctx.beginPath();
@@ -656,8 +610,6 @@ function gameLoop() {
 
   drawBackground();
 
-
-  // 上下移動
   if (moveUp) {
     player.y -= 5;
   }
@@ -666,29 +618,18 @@ function gameLoop() {
     player.y += 5;
   }
 
-  player.y = Math.max(
-    5,
-    Math.min(400, player.y)
-  );
+  player.y = Math.max(5, Math.min(400, player.y));
 
-
-  // 生成物件
   if (frame % 65 === 0) {
     spawnItem();
   }
 
-
-  // 物件往左移動
   items.forEach(item => {
     item.x -= 5;
   });
 
-
-  // 移除離開畫面的物件
   items = items.filter(item => item.x > -50);
 
-
-  // 碰撞
   for (let i = items.length - 1; i >= 0; i--) {
 
     const item = items[i];
@@ -715,7 +656,6 @@ function gameLoop() {
 
       } else {
 
-        // 撞到障礙物稍微彈開
         player.y = Math.min(400, player.y + 25);
 
         items.splice(i, 1);
@@ -725,7 +665,6 @@ function gameLoop() {
     }
 
   }
-
 
   drawItems();
 
@@ -742,23 +681,15 @@ function gameLoop() {
 
 document.addEventListener("keydown", function(e) {
 
-  if (
-    ["ArrowUp", "ArrowDown", " "].includes(e.key)
-  ) {
+  if (["ArrowUp", "ArrowDown", " "].includes(e.key)) {
     e.preventDefault();
   }
 
-  if (
-    e.key === "ArrowUp" ||
-    e.key.toLowerCase() === "w"
-  ) {
+  if (e.key === "ArrowUp" || e.key.toLowerCase() === "w") {
     moveUp = true;
   }
 
-  if (
-    e.key === "ArrowDown" ||
-    e.key.toLowerCase() === "s"
-  ) {
+  if (e.key === "ArrowDown" || e.key.toLowerCase() === "s") {
     moveDown = true;
   }
 
@@ -767,17 +698,11 @@ document.addEventListener("keydown", function(e) {
 
 document.addEventListener("keyup", function(e) {
 
-  if (
-    e.key === "ArrowUp" ||
-    e.key.toLowerCase() === "w"
-  ) {
+  if (e.key === "ArrowUp" || e.key.toLowerCase() === "w") {
     moveUp = false;
   }
 
-  if (
-    e.key === "ArrowDown" ||
-    e.key.toLowerCase() === "s"
-  ) {
+  if (e.key === "ArrowDown" || e.key.toLowerCase() === "s") {
     moveDown = false;
   }
 
@@ -805,7 +730,9 @@ function collectCard() {
 }
 
 
-/* 生日卡片 */
+/* =========================
+   生日卡片
+========================= */
 
 function showBirthday() {
 
