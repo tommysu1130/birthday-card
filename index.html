@@ -105,7 +105,7 @@ button:active {
 
 .cardImage {
   max-width: min(85vw, 350px);
-  max-height: 55vh;
+  max-height: 48vh;
   object-fit: contain;
   border: 3px solid #ff8bce;
   border-radius: 15px;
@@ -129,6 +129,114 @@ button:active {
 #status {
   color: #ffd1ee;
   font-size: 17px;
+}
+
+/* =========================
+   禮物盒
+========================= */
+
+.giftScene {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  margin: 25px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.giftBox {
+  position: relative;
+  width: 155px;
+  height: 115px;
+  background: linear-gradient(135deg, #ff65b7, #bd2e83);
+  border-radius: 8px;
+  box-shadow: 0 12px 25px #0006;
+  animation: giftFloat 2s infinite ease-in-out;
+}
+
+.giftBox::before {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 115px;
+  background: #ffe1a8;
+  left: 63px;
+}
+
+.giftLid {
+  position: absolute;
+  width: 175px;
+  height: 35px;
+  background: linear-gradient(135deg, #ff8acb, #e53692);
+  top: -25px;
+  left: -10px;
+  border-radius: 8px;
+  z-index: 2;
+  transition: transform 1s ease;
+}
+
+.giftLid::after {
+  content: "🎀";
+  position: absolute;
+  font-size: 45px;
+  left: 65px;
+  top: -38px;
+}
+
+.giftBox.open .giftLid {
+  transform: translateY(-90px) rotate(-25deg);
+}
+
+.giftBox.open {
+  animation: giftOpen .8s ease;
+}
+
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes giftOpen {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* =========================
+   彩帶
+========================= */
+
+.confetti {
+  position: fixed;
+  top: -30px;
+  width: 12px;
+  height: 20px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(900deg);
+    opacity: 0;
+  }
+}
+
+.burst {
+  animation: burst .6s ease;
+}
+
+@keyframes burst {
+  0% { transform: scale(.5); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 </style>
@@ -173,13 +281,13 @@ button:active {
     <button id="downButton">▼</button>
   </div>
 
-  <p class="small">也可以使用鍵盤 ↑ ↓ 或 W S 控制車子。</p>
+  <p class="small">使用鍵盤 ↑ ↓ 或 W S 控制車子。</p>
 </section>
 
-<!-- 完成 -->
+<!-- 收藏卡 -->
 <section id="complete" class="screen">
   <h1>MISSION COMPLETE!</h1>
-  <p>恭喜收集完成！你的收藏卡出現了！</p>
+  <p>恭喜收集完成！這是你的收藏卡！</p>
 
   <img
     id="cardImage"
@@ -190,24 +298,44 @@ button:active {
   >
 
   <p id="imageError" style="display:none;color:#ffacd8;">
-    圖片載入失敗，請確認圖片名稱與副檔名是否正確。
+    圖片載入失敗，請確認圖片名稱與副檔名。
   </p>
 
-  <button id="collectButton">♡ 收藏</button>
+  <button id="giftButton">🎁 打開禮物</button>
+</section>
+
+<!-- 拆禮物 -->
+<section id="gift" class="screen">
+  <h1> A SPECIAL GIFT FOR YOU ♡ </h1>
+  <p>芝穎，準備好迎接驚喜了嗎？</p>
+
+  <div class="giftScene">
+    <div class="giftBox" id="giftBox">
+      <div class="giftLid"></div>
+    </div>
+  </div>
+
+  <h2 id="giftText">🎁 你的生日禮物在這裡！</h2>
+
+  <button id="openGiftButton">OPEN YOUR GIFT ✨</button>
 </section>
 
 <!-- 生日卡 -->
 <section id="birthday" class="screen">
-  <div class="birthdayCard">
-    <h1>Happy Birthday!</h1>
+  <div class="birthdayCard" id="birthdayCard">
+    <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
     <h2>芝穎，生日快樂！</h2>
+
     <p>
       今天是屬於你的特別日子！<br>
       希望你每天都開開心心，<br>
       未來也能遇見更多美好的事情 ♡
     </p>
+
     <h2>2027.01.22</h2>
+
     <p>THANK YOU FOR BEING YOU ✨</p>
+    <p>♡ FROM YOUR FAMILY ♡</p>
   </div>
 
   <button id="treasureButton">🎁 尋找最後的禮物</button>
@@ -216,6 +344,7 @@ button:active {
 <!-- 尋寶 -->
 <section id="treasure" class="screen">
   <h1>FINAL TREASURE 🎁</h1>
+
   <div class="birthdayCard">
     <h2>最後一個提示！</h2>
     <p>真正的生日禮物，藏在一個熟悉的地方……</p>
@@ -226,6 +355,7 @@ button:active {
 </section>
 
 <script>
+
 /* =========================
    畫面切換
 ========================= */
@@ -237,38 +367,120 @@ function showScreen(id) {
     screen.classList.remove("active");
   });
 
-  const target = document.getElementById(id);
-
-  if (target) {
-    target.classList.add("active");
-  }
+  document.getElementById(id).classList.add("active");
 }
 
 /* =========================
-   按鈕事件
+   演唱會
 ========================= */
 
-const skipButton = document.getElementById("skipButton");
-const startButton = document.getElementById("startButton");
-const collectButton = document.getElementById("collectButton");
-const treasureButton = document.getElementById("treasureButton");
-
-skipButton.addEventListener("click", () => {
-  const video = document.getElementById("youtubePlayer");
-  video.src = "about:blank";
+document.getElementById("skipButton").addEventListener("click", () => {
+  document.getElementById("youtubePlayer").src = "about:blank";
   showScreen("thank");
 });
 
-startButton.addEventListener("click", () => {
+/* =========================
+   開始遊戲
+========================= */
+
+document.getElementById("startButton").addEventListener("click", () => {
   showScreen("game");
   startGame();
 });
 
-collectButton.addEventListener("click", () => {
-  showScreen("birthday");
+/* =========================
+   收藏卡 → 禮物
+========================= */
+
+document.getElementById("giftButton").addEventListener("click", () => {
+  showScreen("gift");
 });
 
-treasureButton.addEventListener("click", () => {
+/* =========================
+   禮物盒動畫
+========================= */
+
+let giftOpened = false;
+
+document.getElementById("openGiftButton").addEventListener("click", () => {
+
+  if (giftOpened) return;
+
+  giftOpened = true;
+
+  const giftBox = document.getElementById("giftBox");
+  const giftText = document.getElementById("giftText");
+  const openButton = document.getElementById("openGiftButton");
+
+  giftBox.classList.add("open");
+
+  giftText.textContent = "SURPRISE!!! 🎊";
+  openButton.style.display = "none";
+
+  // 彩帶爆出
+  createConfetti(160);
+
+  // 等待動畫完成後顯示生日卡
+  setTimeout(() => {
+    showScreen("birthday");
+
+    const birthdayCard = document.getElementById("birthdayCard");
+    birthdayCard.classList.add("burst");
+
+    // 再次撒彩帶
+    createConfetti(100);
+
+  }, 2400);
+
+});
+
+/* =========================
+   彩帶生成
+========================= */
+
+function createConfetti(amount) {
+
+  const colors = [
+    "#ff4ba9",
+    "#ffd166",
+    "#a56bff",
+    "#72e6ff",
+    "#ffffff",
+    "#ff83c7"
+  ];
+
+  for (let i = 0; i < amount; i++) {
+
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.backgroundColor =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.animationDuration =
+      (2 + Math.random() * 3) + "s";
+
+    piece.style.animationDelay =
+      Math.random() * 0.8 + "s";
+
+    piece.style.width = (6 + Math.random() * 10) + "px";
+    piece.style.height = (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => {
+      piece.remove();
+    }, 6000);
+  }
+}
+
+/* =========================
+   生日卡 → 尋寶
+========================= */
+
+document.getElementById("treasureButton").addEventListener("click", () => {
   showScreen("treasure");
 });
 
@@ -297,6 +509,7 @@ let upPressed = false;
 let downPressed = false;
 
 function startGame() {
+
   if (animationId !== null) {
     cancelAnimationFrame(animationId);
   }
@@ -318,6 +531,7 @@ function startGame() {
 ========================= */
 
 document.addEventListener("keydown", event => {
+
   if (
     event.key === "ArrowUp" ||
     event.key.toLowerCase() === "w"
@@ -333,9 +547,11 @@ document.addEventListener("keydown", event => {
     downPressed = true;
     event.preventDefault();
   }
+
 });
 
 document.addEventListener("keyup", event => {
+
   if (
     event.key === "ArrowUp" ||
     event.key.toLowerCase() === "w"
@@ -349,16 +565,19 @@ document.addEventListener("keyup", event => {
   ) {
     downPressed = false;
   }
+
 });
 
 /* =========================
-   手機 / 滑鼠按鈕
+   上下按鈕
 ========================= */
 
 function setupControl(buttonId, direction) {
+
   const button = document.getElementById(buttonId);
 
   button.addEventListener("pointerdown", event => {
+
     event.preventDefault();
 
     if (direction === "up") {
@@ -366,6 +585,7 @@ function setupControl(buttonId, direction) {
     } else {
       downPressed = true;
     }
+
   });
 
   function release() {
@@ -382,27 +602,27 @@ setupControl("upButton", "up");
 setupControl("downButton", "down");
 
 /* =========================
-   遊戲繪圖
+   遊戲背景
 ========================= */
 
 function drawBackground() {
+
   ctx.fillStyle = "#24142d";
   ctx.fillRect(0, 0, 800, 420);
 
-  // 星空
   for (let i = 0; i < 35; i++) {
+
     let x = (i * 137 + frame * 0.3) % 800;
     let y = (i * 71) % 420;
 
     ctx.fillStyle = "#ffb9e5";
     ctx.fillRect(x, y, 3, 3);
+
   }
 
-  // 道路
   ctx.fillStyle = "#39313f";
   ctx.fillRect(0, 65, 800, 290);
 
-  // 道路線
   ctx.strokeStyle = "#ffb5e5";
   ctx.lineWidth = 3;
   ctx.setLineDash([25, 20]);
@@ -414,44 +634,54 @@ function drawBackground() {
 
   ctx.setLineDash([]);
 
-  // 城市
   ctx.fillStyle = "#17101f";
 
   for (let i = 0; i < 15; i++) {
+
     let x = i * 60 - (frame * 0.5 % 60);
     let height = 35 + (i * 23 % 70);
 
     ctx.fillRect(x, 65 - height, 45, height);
     ctx.fillRect(x, 355, 45, height);
+
   }
+
 }
 
+/* =========================
+   車子
+========================= */
+
 function drawCar() {
+
   ctx.save();
 
-  // 車身
   ctx.fillStyle = "#ff45ad";
   ctx.fillRect(car.x, car.y, car.width, car.height);
 
-  // 車窗
   ctx.fillStyle = "#ffc9eb";
   ctx.fillRect(car.x + 35, car.y + 6, 18, 13);
 
-  // 車輪
   ctx.fillStyle = "#111";
+
   ctx.beginPath();
   ctx.arc(car.x + 15, car.y + 34, 7, 0, Math.PI * 2);
   ctx.arc(car.x + 50, car.y + 34, 7, 0, Math.PI * 2);
   ctx.fill();
 
-  // 車燈
   ctx.fillStyle = "#fff4a8";
   ctx.fillRect(car.x + 60, car.y + 8, 5, 8);
 
   ctx.restore();
+
 }
 
+/* =========================
+   生成物件
+========================= */
+
 function spawnObject() {
+
   const isCard = Math.random() > 0.35;
 
   objects.push({
@@ -461,18 +691,28 @@ function spawnObject() {
     width: 30,
     height: 30
   });
+
 }
 
+/* =========================
+   畫出物件
+========================= */
+
 function drawObjects() {
+
   objects.forEach(obj => {
+
     if (obj.type === "card") {
+
       ctx.fillStyle = "#ffb8e3";
       ctx.fillRect(obj.x, obj.y, 28, 30);
 
       ctx.fillStyle = "#a72c83";
       ctx.font = "22px Arial";
       ctx.fillText("★", obj.x + 3, obj.y + 23);
+
     } else {
+
       ctx.fillStyle = "#ff8c35";
 
       ctx.beginPath();
@@ -484,17 +724,26 @@ function drawObjects() {
 
       ctx.fillStyle = "white";
       ctx.fillRect(obj.x + 8, obj.y + 19, 14, 4);
+
     }
+
   });
+
 }
 
+/* =========================
+   碰撞判斷
+========================= */
+
 function checkCollision(a, b) {
+
   return (
     a.x < b.x + b.width &&
     a.x + a.width > b.x &&
     a.y < b.y + b.height &&
     a.y + a.height > b.y
   );
+
 }
 
 /* =========================
@@ -502,6 +751,7 @@ function checkCollision(a, b) {
 ========================= */
 
 function gameLoop() {
+
   if (!gameRunning) return;
 
   frame++;
@@ -530,14 +780,18 @@ function gameLoop() {
   drawCar();
 
   objects = objects.filter(obj => {
+
     if (checkCollision(car, obj)) {
+
       if (obj.type === "card") {
+
         collected++;
 
         document.getElementById("status").textContent =
           "已收集：" + collected + " / 5";
 
         if (collected >= 5) {
+
           gameRunning = false;
 
           setTimeout(() => {
@@ -546,15 +800,18 @@ function gameLoop() {
 
           return false;
         }
+
       }
 
       return false;
     }
 
     return obj.x > -50;
+
   });
 
   animationId = requestAnimationFrame(gameLoop);
+
 }
 
 </script>
